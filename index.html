@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Philosophy Flashcards</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>📁 My Cards</h3>
+                <button id="toggle-sidebar" class="toggle-btn">‹</button>
+            </div>
+            <div class="sidebar-content" id="sidebar-content">
+                <p class="empty-state">No cards yet</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="container">
+            <header>
+                <h1>📚 Philosophy Flashcards</h1>
+                <p>Build your knowledge, one card at a time</p>
+            </header>
+
+        <nav class="mode-nav">
+            <button class="nav-btn active" data-view="study">Study Mode</button>
+            <button class="nav-btn" data-view="library">Library</button>
+            <button class="nav-btn" data-view="add">Add Card</button>
+            <button class="nav-btn" data-view="categories">Categories</button>
+        </nav>
+
+        <!-- Study Mode (Swipeable Cards) -->
+        <section id="study-view" class="view-section active">
+            <div class="filter-bar">
+                <label for="category-filter">Filter by category:</label>
+                <select id="category-filter">
+                    <option value="all">All Categories</option>
+                </select>
+            </div>
+
+            <div class="swipe-container">
+                <button class="swipe-btn swipe-btn-left" id="swipe-left">
+                    <span>←</span>
+                </button>
+                <div id="swipe-cards" class="swipe-cards"></div>
+                <button class="swipe-btn swipe-btn-right" id="swipe-right">
+                    <span>→</span>
+                </button>
+                <div class="swipe-hint">
+                    <p>Click ← or → buttons (or use arrow keys)</p>
+                    <p class="hint-detail">Left: Mark as learned | Right: Keep studying</p>
+                </div>
+            </div>
+
+            <div class="swipe-stats">
+                <div class="stat">
+                    <span class="stat-label">Remaining</span>
+                    <span id="remaining-count" class="stat-value">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Studied</span>
+                    <span id="studied-count" class="stat-value">0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Library View -->
+        <section id="library-view" class="view-section">
+            <div class="filter-bar">
+                <label for="library-category-filter">Filter:</label>
+                <select id="library-category-filter">
+                    <option value="all">All Categories</option>
+                </select>
+            </div>
+
+            <div class="section-header">
+                <h2>Your Cards</h2>
+                <span id="card-count" class="card-count">0 cards</span>
+            </div>
+            <div id="cards-container" class="cards-container">
+                <p class="empty-state">No cards yet. Add your first card!</p>
+            </div>
+        </section>
+
+        <!-- Add Card View -->
+        <section id="add-view" class="view-section">
+            <h2>Add New Card</h2>
+            <form id="add-card-form">
+                <div class="form-group">
+                    <label for="card-title">Title</label>
+                    <input type="text" id="card-title" placeholder="e.g., Socratic Method" required>
+                </div>
+                <div class="form-group">
+                    <label for="card-category">Category</label>
+                    <select id="card-category" required>
+                        <option value="">Select a category</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="card-description">Description</label>
+                    <textarea id="card-description" rows="6" placeholder="Explain the concept..." required></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Add Card</button>
+            </form>
+        </section>
+
+        <!-- Categories View -->
+        <section id="categories-view" class="view-section">
+            <h2>Manage Categories</h2>
+
+            <div class="add-category-section">
+                <form id="add-category-form">
+                    <div class="form-group-inline">
+                        <input type="text" id="category-name" placeholder="e.g., Ethics, Metaphysics, Logic" required>
+                        <button type="submit" class="btn-primary">Add Category</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="categories-list" id="categories-list">
+                <p class="empty-state">No categories yet. Create your first one!</p>
+            </div>
+        </section>
+    </div>
+
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Card</h2>
+                <button class="modal-close" onclick="closeEditModal()">&times;</button>
+            </div>
+            <form id="edit-card-form">
+                <input type="hidden" id="edit-card-id">
+                <div class="form-group">
+                    <label for="edit-card-title">Title</label>
+                    <input type="text" id="edit-card-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-card-category">Category</label>
+                    <select id="edit-card-category" required>
+                        <option value="">Select a category</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="edit-card-description">Description</label>
+                    <textarea id="edit-card-description" rows="6" required></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeEditModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
